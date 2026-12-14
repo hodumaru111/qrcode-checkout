@@ -1,0 +1,183 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --surface: white;
+  --text: #1d1d1f;
+  --muted: #65656b;
+  --accent: #0066cc;
+  --accent-soft: #e9f3ff;
+  --border: #e0e0e5;
+  --warn: #935700;
+  --warn-soft: #fff5d9;
+  --radius: 12px;
+  --shadow: none;
+}
+html { font-size: 16px }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+  background: var(--bg); padding: 0 20px; letter-spacing: -.022em; word-break: keep-all }
+.wrap { max-width: 760px }
+nav, .brand, .actions { display: flex; align-items: center }
+nav { height: 72px; gap: 14px; border-bottom: 1px solid var(--border) }
+.wrap:has(#lock:not([hidden])) nav { display: none }
+.brand {
+  color: inherit; text-decoration: none; font-weight:650; font-size:22px;
+  letter-spacing: -.055em; gap: .36em; margin-right: auto;
+}
+.brand i {
+  width: .36em; height: .36em; margin: 0 .47em .47em 0;
+  border: .105em solid var(--accent); border-radius: .09em;
+  box-shadow: .47em 0 var(--accent), 0 .47em var(--accent), .47em .47em #78a9fa;
+}
+#lock:not([hidden]) {
+  margin: 0; min-height: 100svh; display: grid; place-items: center;
+  padding: 40px 0 14svh;
+}
+.login { width: min(400px,100%); min-width: 0 }
+.login .brand { justify-content: center; font-size: clamp(40px,10vw,52px) }
+#lock .login p { font-size: 17px; margin: 12px 0 34px }
+#lock input {
+  width: 100%; border-radius: 16px; height: 54px; padding: 0 22px;
+  font-size: 16px; border-color: #c7cacf;
+}
+#lock input:hover { box-shadow: 0 2px 7px #1d1d1f1a }
+#lockMsg:empty { display: none }
+.actions { justify-content: space-between; margin-top: 20px }
+.demo { text-decoration: none; color: var(--accent); font-weight: 600; padding: 12px }
+.demo:hover { text-decoration: underline }
+button, .demo { border-radius: 24px; font-size: 15px }
+button:not(.ghost,.link,.addrow):hover { background: #0849ae }
+#unlockBtn { padding: 12px 30px }
+#mode, #demoNote { color: var(--muted); font-size: 14px }
+#exit { padding: 8px 12px; font-size: 14px }
+#editor { padding-bottom: 60px }
+header { padding: 32px 0 24px }
+header h1 { font-size: 32px; letter-spacing: -.045em }
+.panel { margin: 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 24px 0 }
+.panel h2 { color: var(--text); font-size: 18px; letter-spacing: -.02em }
+.entry-top input[type=time] { min-width: 0 }
+.entry-top .remove { flex: none }
+@media(max-width: 540px) {
+  nav { gap: 8px }
+  nav .brand { font-size: 19px }
+  #mode, #exit { font-size: 13px }
+  .entry { grid-template-columns: minmax(0,1fr) }
+  .entry .drop { width: 100% }
+  .entry .drop img { object-fit: contain }
+  .row, .days { flex-wrap: wrap }
+  .row > * { min-width: 0 }
+}
+.heading, .commit { display:flex; align-items:center; justify-content:space-between; gap:12px }
+#editBtn:not([hidden]) { margin:0; flex:none }
+#editBtn[hidden] { display:none }
+#summary:not([hidden]) {
+  display:grid; grid-template-columns:minmax(0,1fr) 194px; gap:30px;
+  background:white; border-radius:22px; padding:28px;
+}
+#summary h2 { font-size:18px; margin:0 0 16px }
+#summary aside { border-left:1px solid var(--border); text-align:center; padding-left:24px; font-size:14px }
+#sumQrBox { margin:0 auto 8px; width:140px; height:140px }
+#sumIntro { margin-left:6px }
+#sumDays { display:flex; gap:6px; margin-bottom:12px }
+#sumDays span { width:36px; line-height:36px; text-align:center; font-size:14px; border-radius:50%; color:var(--muted) }
+#sumDays .active,.checkout { background:var(--accent-soft); color:var(--accent); font-weight:600 }
+.event { display:grid; grid-template-columns:58px 46px 1fr; align-items:center; gap:12px; padding:16px 0; overflow-wrap:anywhere }
+.event + .event { border-top:1px solid #edf0f4 }
+.event time { font-weight:650; font-size:19px; font-variant-numeric:tabular-nums }
+.event span { border-radius:6px; text-align:center; font-size:14px; padding:5px 0 }
+.event .notice { background:#e4f5ee; color:#106346; font-weight:600 }
+.event img { width:42px; height:42px; object-fit:contain; vertical-align:middle; margin-right:8px }
+.event small { display:block; color:var(--muted); margin-top:5px }
+#editPanels { counter-reset:step }
+#editPanels h2:before {
+  counter-increment:step; content:counter(step); display:inline-block; width:26px;
+  line-height:26px; text-align:center; border-radius:50%; margin-right:10px;
+  background:var(--accent-soft); color:var(--accent); font-size:15px;
+}
+#editPanels small { font-weight:400; color:var(--muted) }
+#days { margin-bottom:18px }
+.days input { display:block; position:absolute; opacity:0; width:1px; height:1px }
+.days label:focus-within { outline:2px solid var(--accent); outline-offset:2px }
+#checkoutList .entry:only-child .remove { display:none }
+.commit { position:sticky; bottom:0; background:rgba(245,245,247,.95); z-index:2; padding:14px 0 }
+#saveArea { margin:0 }
+#saveSummary { font-size:14px; overflow-wrap:anywhere }
+#statusBadge { color:#166541 }
+#statusBadge.dirty { color:#895400 }
+#toast { z-index:5; bottom:110px }
+#editor input { scroll-margin-block:140px }
+@media(max-width:640px) {
+  #summary:not([hidden]) { grid-template-columns:1fr; gap:12px; padding:20px 16px }
+  #summary aside { display:grid; grid-template-columns:90px auto; align-content:center; border-left:0; border-top:1px solid var(--border); padding:14px 0 0; text-align:left }
+  #summary aside h2 { margin:12px 0 0; font-size:16px }
+  #sumQrBox { grid-row:1/3; width:76px; height:76px; margin:0 }
+  .event { gap:8px; grid-template-columns:52px 40px 1fr; font-size:15px }
+  .event time { font-size:17px }
+  header { padding:22px 0 16px }
+  header h1 { font-size:25px }
+  #editBtn { padding:10px 14px }
+  #saveSummary { display:none }
+  .commit { gap:4px }
+  #saveArea button { padding:11px 12px; min-width:auto }
+}
+#editActions:not([hidden]) { display:flex; align-items:center; gap:8px }
+#noticeFields[hidden] + .commit { margin-top:8px }
+#qrFields[hidden] + #noticeFields h2::before { content:none }
+@media(max-width:480px) {
+  .heading { flex-wrap:wrap }
+  #editActions { width:100% }
+  #editActions button, #editActions #editBtn { flex:1; padding:10px 12px }
+}
+
+/* Typography and grouped settings */
+body:has(#lock:not([hidden])) { background:white }
+button, input, select, .demo { font-family:inherit; letter-spacing:inherit }
+input, select { font-variant-numeric:tabular-nums }
+button, .demo { font-weight:550; line-height:1.35; transition:background-color .16s, transform .16s }
+button:active:not(:disabled), .demo:active { transform:scale(.97) }
+button.ghost { background:#e6e8ed; border-color:transparent; color:#005dbb }
+button.ghost:hover { background:#dce3ee }
+
+button:focus-visible,summary:focus-visible,a:focus-visible { outline:3px solid #007aff; outline-offset:3px }
+nav { border:none }
+header p, .sectionhint, #baseInfo { font-size:15px; line-height:1.6 }
+#summary h2, .panel h2 { font-weight:650; letter-spacing:-.034em; line-height:1.35 }
+#sumDays .active { background:var(--accent); color:white }
+.event span { font-size:13px; line-height:1.25; border-radius:8px }
+.event .notice { background:#e5f7eb; color:#177442 }
+details.panel, #editPanels .panel:not(.commit) {
+  margin-top:14px; background:white; border:0; border-radius:20px; padding:22px 24px;
+}
+details.panel { padding:0 24px }
+details.panel[open] { padding-bottom:22px }
+details summary {
+  list-style:none; display:flex; align-items:center; justify-content:space-between;
+  color:var(--text); font-size:16px; font-weight:550; padding:18px 0;
+}
+summary::-webkit-details-marker { display:none }
+summary::after {
+  content:""; width:8px; height:8px; border:solid #898990; border-width:2px 2px 0 0;
+  transform:rotate(45deg); transition:transform .2s; margin-right:4px;
+}
+details[open] summary { border-bottom:1px solid var(--border) }
+details[open] summary::after { transform:rotate(135deg) }
+#editPanels .entry { border:none; border-radius:15px; background:var(--bg) }
+#editPanels input:not([type=checkbox]), select { border-radius:11px; border-color:var(--border); font-size:16px }
+#editPanels .entry-top input[type=time] { font-size:20px; font-weight:600 }
+#editPanels .addrow { border:0; border-radius:12px; background:var(--accent-soft); color:#005dbb }
+#editPanels .remove { color:#bf291d; font-size:14px }
+#editPanels .imgstate .tag, #statusBadge { font-size:13px; font-weight:550 }
+#statusBadge:not(.dirty) { background:#e5f7eb }
+.commit { border:none; backdrop-filter:blur(16px) }
+@media(max-width:540px) {
+  body { padding:0 14px }
+  #editPanels .panel:not(.commit) { padding:18px 14px }
+  details.panel { padding-inline:18px }
+  #summary aside h2 { margin:8px 0 0 }
+  .event { padding:13px 0 }
+  #baseInfo { font-size:14px }
+}
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition:none !important }
+}
