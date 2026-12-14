@@ -18,7 +18,7 @@ body {
   line-height: 1.5;
   background: var(--bg); padding: 0 20px; letter-spacing: -.022em; word-break: keep-all }
 .wrap { max-width: 760px }
-nav, .brand, .actions { display: flex; align-items: center }
+nav, .brand { display: flex; align-items: center }
 nav { height: 72px; gap: 14px; border-bottom: 1px solid var(--border) }
 .wrap:has(#lock:not([hidden])) nav { display: none }
 .brand {
@@ -43,12 +43,9 @@ nav { height: 72px; gap: 14px; border-bottom: 1px solid var(--border) }
 }
 #lock input:hover { box-shadow: 0 2px 7px #1d1d1f1a }
 #lockMsg:empty { display: none }
-.actions { justify-content: space-between; margin-top: 20px }
-.demo { text-decoration: none; color: var(--accent); font-weight: 600; padding: 12px }
-.demo:hover { text-decoration: underline }
-button, .demo { border-radius: 24px; font-size: 15px }
+button { border-radius: 24px; font-size: 15px }
 button:not(.ghost,.link,.addrow):hover { background: #0849ae }
-#unlockBtn { padding: 12px 30px }
+#unlockBtn { width: 100%; margin-top: 16px; padding: 14px; border-radius: 16px }
 #mode, #demoNote { color: var(--muted); font-size: 14px }
 #exit { padding: 8px 12px; font-size: 14px }
 #editor { padding-bottom: 60px }
@@ -132,10 +129,10 @@ header h1 { font-size: 32px; letter-spacing: -.045em }
 
 /* Typography and grouped settings */
 body:has(#lock:not([hidden])) { background:white }
-button, input, select, .demo { font-family:inherit; letter-spacing:inherit }
+button, input, select { font-family:inherit; letter-spacing:inherit }
 input, select { font-variant-numeric:tabular-nums }
-button, .demo { font-weight:550; line-height:1.35; transition:background-color .16s, transform .16s }
-button:active:not(:disabled), .demo:active { transform:scale(.97) }
+button { font-weight:550; line-height:1.35; transition:background-color .16s, transform .16s }
+button:active:not(:disabled) { transform:scale(.97) }
 button.ghost { background:#e6e8ed; border-color:transparent; color:#005dbb }
 button.ghost:hover { background:#dce3ee }
 
